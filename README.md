@@ -6,7 +6,9 @@ IT0049 TSA4 Laravel application extending the existing TSA3 project. It includes
 
 Repository: https://github.com/MariusKii/tasks-for-today-tsa4
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the free Render + Neon deployment, account setup and hosted verification steps. The deployed app uses PostgreSQL; SQLite remains the local default. A hosted URL will be recorded after successful deployment.
+Hosted website: https://tasks-for-today-tsa4-6bqd.onrender.com
+
+The free Render + Neon deployment is live and verified. See [DEPLOYMENT.md](DEPLOYMENT.md) for the deployment record and maintenance steps. PostgreSQL stores hosted data; SQLite remains the local default.
 
 ## Requirements
 
@@ -189,7 +191,7 @@ Choose a PHP host supporting this lockfile's PHP version and required extensions
 
 No queue worker or scheduler is needed for this synchronous mail implementation. Monitor mail failures, rotate private logs, back up the database and keep dependencies updated.
 
-To publish, the group must supply or configure: a GitHub repository with write access, an approved PHP hosting account/deployment target, database access or persistent SQLite storage, a domain/HTTPS setup if required, SMTP sandbox/production details, and final student/group information. The repository URL is ready. The hosted URL is pending sign-in to the selected free hosting accounts and successful deployment. See DEPLOYMENT.md for the current setup.
+To publish, the group must supply or configure: a GitHub repository with write access, an approved PHP hosting account/deployment target, database access or persistent SQLite storage, a domain/HTTPS setup if required, SMTP sandbox/production details, and final student/group information. Both submission links are ready and listed at the top of this README. The deployment uses Render Free and Neon Free. See DEPLOYMENT.md for the verification record and account maintenance steps.
 
 ## Official references
 

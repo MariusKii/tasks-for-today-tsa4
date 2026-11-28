@@ -2,7 +2,23 @@
 
 Repository: https://github.com/MariusKii/tasks-for-today-tsa4
 
-Hosted URL: pending hosting account access and successful deployment. Do not submit the local URL as the hosted URL.
+Hosted URL: https://tasks-for-today-tsa4-6bqd.onrender.com
+
+## Verified deployment
+
+Deployed and verified on November 28, 2026. Render reports the Docker service as **Live** on the **Free** instance. Neon reports the database project as **Free plan**.
+
+- Public Welcome, Tasks, Profile and About pages loaded over HTTPS.
+- Registration, login, logout and guest create-task protection passed.
+- A task was created, viewed, completed, edited while Done and archived on the live PostgreSQL database.
+- The task and login account survived the automatic redeploy from `47a0a20` to `0d2c67e`.
+- Render private deployment logs contain one `Subject: Task completed: Hosted submission verification` entry at 12:32:45 PM Asia/Manila. Saving that task again while Done produced no second matching entry.
+- Archiving removed the verification task from the public schedule, leaving eight active sample tasks.
+- GitHub Actions passed all 54 feature tests (212 assertions), formatting checks and the production Docker/PostgreSQL smoke test for `0d2c67e`: https://github.com/MariusKii/tasks-for-today-tsa4/actions/runs/46107872303.
+
+The deployment verification account is test-only and has a randomly generated password. Register your own account for demonstrations. Update the inherited public profile placeholders with approved group details before submission.
+
+Free Render services sleep when idle; the first visit after inactivity may take around a minute. No paid plan or persistent disk was selected. Completion mail uses private logs, so no real inbox delivery is required.
 
 ## Selected architecture
 
@@ -12,7 +28,7 @@ Official references: [Render free services](https://render.com/docs/free), [Neon
 
 ## Account setup required
 
-Sign in to https://dashboard.render.com and https://console.neon.tech with accounts your group controls. Accept any new account terms yourself and remain on Free plans. Do not paste login passwords or database connection strings into chat. After signing in, the agent can continue the dashboard configuration; approve any new GitHub app access yourself if prompted. Scope repository access to this project when possible.
+For maintenance, sign in to https://dashboard.render.com and https://console.neon.tech with the accounts your group controls. Accept any new account terms yourself and remain on Free plans. Do not paste login passwords or database connection strings into chat. After signing in, the agent can continue the dashboard configuration; approve any new GitHub app access yourself if prompted. Scope repository access to this project when possible.
 
 ## Database
 
@@ -20,7 +36,7 @@ In Neon, create a Free PostgreSQL project named `tasks-for-today-tsa4`. Select a
 
 ## Render
 
-Once signed in, open:
+For a future recreation of this deployment, once signed in, open:
 
 https://dashboard.render.com/select-repo?type=blueprint
 
@@ -30,7 +46,7 @@ The Blueprint generates `APP_KEY` securely. The startup script adds Laravel's re
 
 `SESSION_DRIVER=cookie` avoids temporary server session files; encrypted cookies remain usable across restarts when `APP_KEY` is preserved. HTTPS cookies are enabled on Render. No queue worker is needed. Apache serves only `public/`, with URL rewriting enabled. The `/up` route is the health check.
 
-The default `MAIL_MAILER=log` uses Render's private service logs. `LOG_LEVEL=debug` includes the mail transport output while `APP_DEBUG=false` keeps public error pages private. It generates email for assessment verification without external SMTP. In **Logs**, search for `Task completed:` after changing Pending to Done; save Done again and confirm no second message. Keep logs private because password reset links can appear there.
+The default `MAIL_MAILER=log` uses Render's private service logs. `LOG_LEVEL=debug` includes the mail transport output while `APP_DEBUG=false` keeps public error pages private. It generates email for assessment verification without external SMTP. Open the active deployment, choose **All logs**, select **Last hour**, and search for `Task completed:` after changing Pending to Done; save Done again and confirm no second message. Keep logs private because password reset links can appear there.
 
 ## Deployment acceptance checks
 
