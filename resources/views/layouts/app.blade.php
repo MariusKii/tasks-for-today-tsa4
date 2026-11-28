@@ -7,7 +7,7 @@
     <meta name="description" content="A clear view of your day. Organize and view scheduled tasks with Tasks for Today Management System.">
     <title>@yield('title') · {{ config('app.name') }}</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
