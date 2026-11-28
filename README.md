@@ -73,7 +73,7 @@ The default timezone is `Asia/Manila` through `APP_TIMEZONE`. The dashboard sele
 
 ### MySQL option
 
-SQLite is configured by default. For MySQL, create an empty database, set `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`, enable PDO MySQL, clear cached configuration and run migrations. Only SQLite was exercised here. No database export is needed because all migrations and seeders are included.
+SQLite is configured by default. For MySQL, create an empty database, set `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`, enable PDO MySQL, clear cached configuration and run migrations. SQLite is covered by the full feature suite; production PostgreSQL is also checked by the Docker CI smoke job. See the GitHub Actions result for its latest status. No database export is needed because all migrations and seeders are included.
 
 ## Email configuration and demonstration
 
@@ -174,7 +174,7 @@ git remote add origin YOUR_GITHUB_REPOSITORY_URL
 git push -u origin main
 ```
 
-Commit `composer.lock` and `.env.example`; never commit `.env`, credentials or local SQLite files. Work on feature branches, review changes through pull requests, and run tests before merging. The source ZIP is an alternative handoff: extract it, then follow the clean installation steps. No remote repository was created or pushed by this implementation.
+Commit `composer.lock` and `.env.example`; never commit `.env`, credentials or local SQLite files. Work on feature branches, review changes through pull requests, and run tests before merging. The source ZIP is an alternative handoff: extract it, then follow the clean installation steps. The project is published at https://github.com/MariusKii/tasks-for-today-tsa4. Future changes can be committed and pushed to `main` or submitted through pull requests.
 
 ## Production deployment
 
@@ -189,7 +189,7 @@ Choose a PHP host supporting this lockfile's PHP version and required extensions
 
 No queue worker or scheduler is needed for this synchronous mail implementation. Monitor mail failures, rotate private logs, back up the database and keep dependencies updated.
 
-To publish, the group must supply or configure: a GitHub repository with write access, an approved PHP hosting account/deployment target, database access or persistent SQLite storage, a domain/HTTPS setup if required, SMTP sandbox/production details, and final student/group information. The repository URL and hosted URL required by the assessment are still to be created and submitted by the group. This work does not push or deploy without your approval.
+To publish, the group must supply or configure: a GitHub repository with write access, an approved PHP hosting account/deployment target, database access or persistent SQLite storage, a domain/HTTPS setup if required, SMTP sandbox/production details, and final student/group information. The repository URL is ready. The hosted URL is pending sign-in to the selected free hosting accounts and successful deployment. See DEPLOYMENT.md for the current setup.
 
 ## Official references
 

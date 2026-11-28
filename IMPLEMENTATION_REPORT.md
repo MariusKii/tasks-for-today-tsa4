@@ -1,6 +1,6 @@
 # TSA4 Implementation and Verification Report
 
-Tasks for Today is implemented and ready for local group review. This build extends a copy of the previous TSA3 Laravel application found in the November 12 workspace. The original project was not modified. The assignment document was used as the requirements reference, and the user's pasted implementation request defined the authorized work. No GitHub push or deployment was performed.
+Tasks for Today is implemented and ready for local group review. This build extends a copy of the previous TSA3 Laravel application found in the November 12 workspace. The original project was not modified. The assignment document was used as the requirements reference, and the user's pasted implementation request defined the authorized work. The initial local implementation was followed by publication to https://github.com/MariusKii/tasks-for-today-tsa4. Hosted deployment remains pending access to the selected free hosting accounts.
 
 ## Implemented behavior
 
@@ -27,7 +27,7 @@ Verified on November 28, 2026 with PHP 8.5.10, Laravel 13.44.1 and SQLite.
 | Check | Result |
 | --- | --- |
 | `php artisan migrate --seed` | Passed; all three migrations applied and demo data seeded |
-| `composer test` | **53 tests passed, 209 assertions** |
+| `composer test` | **54 tests passed, 212 assertions** |
 | `vendor/bin/pint --test` | Passed |
 | `composer validate --strict` | Passed |
 | `composer check-platform-reqs` | Passed |
@@ -60,8 +60,8 @@ For another machine, extract the source ZIP and follow README's clean installati
 
 ## Remaining submission and deployment work
 
-The implementation is functional locally. The assessment's GitHub repository URL and hosted working URL remain outstanding because remote publication and deployment were explicitly reserved for approval. The group must select its repository/hosting target, supply the necessary access and configure the hosting environment. The group should also replace the inherited public profile placeholders and finalize member/course details before submission.
+The implementation is functional locally and the public GitHub repository is published at https://github.com/MariusKii/tasks-for-today-tsa4. The user authorized free hosting only. A Render Free Docker web service with Neon Free PostgreSQL is prepared in DEPLOYMENT.md and render.yaml; deployment is pending account sign-in and subsequent live verification. The group should also replace the inherited public profile placeholders and finalize member/course details before submission.
 
-Real SMTP delivery, a production host, MySQL, and GitHub Actions execution were not exercised here. Default emails are written to a private local log. SMTP delivery needs an approved provider, host/port, credentials, sender and recipient values. The synchronous email integration has no durable outbox or automatic retry across crashes. Mail failure leaves the task saved and shows a warning. Archive restoration is available through administrative database/Eloquent maintenance rather than a user-facing screen.
+Real SMTP delivery, a production host, and MySQL were not exercised here. GitHub Actions now runs the feature suite and a Docker/PostgreSQL smoke check; inspect the repository Actions tab for the current result. Default emails are written to a private local log. SMTP delivery needs an approved provider, host/port, credentials, sender and recipient values. The synchronous email integration has no durable outbox or automatic retry across crashes. Mail failure leaves the task saved and shows a warning. Archive restoration is available through administrative database/Eloquent maintenance rather than a user-facing screen.
 
 Open registration and shared editing are intentional assessment behavior. Treat active task details as public. See README for configuration, operational limits, backups and deployment steps.

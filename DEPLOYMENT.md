@@ -43,4 +43,6 @@ After the host reports a successful deployment:
 5. Redeploy/restart and confirm tasks and user accounts still exist in Neon.
 6. Copy the repository URL and exact hosted URL into your assessment submission. Update this file and README with the verified hosted URL.
 
+GitHub Actions passed application tests (54 tests, 212 assertions) and the production Docker/PostgreSQL smoke test on commit `2dad3ff`. The run is https://github.com/MariusKii/tasks-for-today-tsa4/actions/runs/46107133229.
+
 GitHub Actions includes application tests and a production Docker/PostgreSQL smoke test. The latter builds the same Dockerfile and verifies migrations, public pages and authentication forms. It uses disposable CI-only database credentials and a deliberately public test encryption key, never production secrets.
