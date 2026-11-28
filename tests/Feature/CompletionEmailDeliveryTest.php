@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Testing\TestResponse;
 use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoApiTransport;
+use Symfony\Component\Mailer\Transport\FailoverTransport;
 use Tests\TestCase;
 
 class CompletionEmailDeliveryTest extends TestCase
@@ -58,6 +59,11 @@ class CompletionEmailDeliveryTest extends TestCase
     {
         config(['services.brevo.key' => 'test-only-api-key']);
         $this->assertInstanceOf(BrevoApiTransport::class, Mail::mailer('brevo')->getSymfonyTransport());
+    }
+
+    public function test_existing_failover_mailer_still_resolves_without_connecting(): void
+    {
+        $this->assertInstanceOf(FailoverTransport::class, Mail::mailer('failover')->getSymfonyTransport());
     }
 
     public function test_unconfigured_brevo_fails_explicitly_without_exposing_a_key(): void
