@@ -80,7 +80,7 @@ class TaskManagementTest extends TestCase
 
     public function test_about_identifies_the_developer_and_technologies(): void
     {
-        $this->get('/about')->assertOk()->assertSee('Marius De Asis')->assertSee('IT0049')
+        $this->get('/about')->assertOk()->assertSee('GROUP 2 - DW31')->assertSee('IT0049')
             ->assertSee('Technical Summative Assessment 4')->assertSee('Eloquent ORM');
     }
 
@@ -102,7 +102,7 @@ class TaskManagementTest extends TestCase
         $this->assertSame(4, Task::whereDate('task_date', today())->count());
         $this->assertSame(2, Task::whereDate('task_date', today()->subDay())->count());
         $this->assertSame(2, Task::whereDate('task_date', today()->addDay())->count());
-        $this->assertDatabaseHas('public_profiles', ['full_name' => 'Marius De Asis', 'username' => 'CHANGE_ME']);
+        $this->assertDatabaseHas('public_profiles', ['full_name' => 'GROUP 2 - DW31', 'username' => 'Technoraws']);
     }
 
     public function test_reseeding_on_a_later_day_moves_demo_dates_without_duplicates(): void

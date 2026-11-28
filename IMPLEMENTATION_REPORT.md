@@ -27,7 +27,7 @@ Verified on November 28, 2026 with PHP 8.5.10, Laravel 13.44.1 and SQLite.
 | Check | Result |
 | --- | --- |
 | `php artisan migrate --seed` | Passed; all three migrations applied and demo data seeded |
-| `composer test` | **54 tests passed, 212 assertions** |
+| `composer test` | **57 tests passed, 235 assertions** |
 | `vendor/bin/pint --test` | Passed |
 | `composer validate --strict` | Passed |
 | `composer check-platform-reqs` | Passed |
@@ -60,7 +60,7 @@ For another machine, extract the source ZIP and follow README's clean installati
 
 ## Remaining submission and deployment work
 
-The implementation is functional locally and the public GitHub repository is published at https://github.com/MariusKii/tasks-for-today-tsa4. The user authorized free hosting only. A Render Free Docker web service with Neon Free PostgreSQL is live at https://tasks-for-today-tsa4-6bqd.onrender.com. Public pages, registration/login/logout, guest protection, task create/edit/complete/archive, persistence across redeployment, and one-time completion email logging were verified on the hosted application. The group should also replace the inherited public profile placeholders and finalize member/course details before submission.
+The implementation is functional locally and the public GitHub repository is published at https://github.com/MariusKii/tasks-for-today-tsa4. The user authorized free hosting only. A Render Free Docker web service with Neon Free PostgreSQL is live at https://tasks-for-today-tsa4-6bqd.onrender.com. Public pages, registration/login/logout, guest protection, task create/edit/complete/archive, persistence across redeployment, and one-time completion email logging were verified on the hosted application. The group-provided identity and four member responsibilities replace the public profile placeholders. Email displays N/A as requested. The About page identifies GROUP 2 - DW31 as the project team.
 
 The production host and PostgreSQL deployment were verified, and GitHub Actions passed the feature suite and Docker/PostgreSQL smoke check. Real SMTP delivery and MySQL were not exercised. See DEPLOYMENT.md for the live verification record. Default emails are written to a private local log. SMTP delivery needs an approved provider, host/port, credentials, sender and recipient values. The synchronous email integration has no durable outbox or automatic retry across crashes. Mail failure leaves the task saved and shows a warning. Archive restoration is available through administrative database/Eloquent maintenance rather than a user-facing screen.
 

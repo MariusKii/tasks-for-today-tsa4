@@ -9,5 +9,10 @@ class PublicProfile extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['username', 'full_name', 'email'];
+    protected $fillable = ['username', 'full_name', 'email', 'members'];
+
+    protected function casts(): array
+    {
+        return ['members' => 'array'];
+    }
 }

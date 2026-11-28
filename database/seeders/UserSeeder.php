@@ -17,10 +17,6 @@ class UserSeeder extends Seeder
 
             return;
         }
-        PublicProfile::create([
-            'username' => 'CHANGE_ME',
-            'full_name' => 'Marius De Asis',
-            'email' => 'change-me@example.invalid', // Editable placeholder, not a personal address.
-        ]);
+        PublicProfile::create(config('public_profile'));
     }
 }

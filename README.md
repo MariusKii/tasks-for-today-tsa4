@@ -69,7 +69,7 @@ TSA3's `users` table contained public profile records without passwords. The upg
 
 To upgrade a separate TSA3 installation, first back up its database and `.env`. Copy the new source and lockfile, install dependencies, retain its `DB_*` settings, generate an application key only if none existed, then run `php artisan migrate` (without reseeding). Do not replace a populated database with this demo SQLite file. The original November 12 project was left untouched.
 
-On a clean installation, `php artisan migrate --seed` creates eight sample tasks across yesterday, today and tomorrow, plus the preserved public profile placeholder. The profile seeder preserves existing profiles. The sample task seeder updates demo records identified by title, including their dates/statuses; use it only for local demonstration. The public profile currently retains the TSA3 developer name and placeholder username/email. Replace these with your approved group details before submission, for example through `php artisan tinker` and `App\Models\PublicProfile::first()->update([...])`.
+On a clean installation, `php artisan migrate --seed` creates eight sample tasks across yesterday, today and tomorrow, plus the GROUP 2 - DW31 public profile and four member responsibilities. The profile seeder preserves existing profiles. The sample task seeder updates demo records identified by title, including their dates/statuses; use it only for local demonstration. The public profile uses the group-provided name `GROUP 2 - DW31`, username `Technoraws`, and `N/A` for the public email. Members and assigned responsibilities are stored in the `members` JSON column. `config/public_profile.php` supplies defaults for new installations; the additive migration updates only the inherited placeholder profile on existing deployments.
 
 The default timezone is `Asia/Manila` through `APP_TIMEZONE`. The dashboard selects today's tasks in the application timezone. Archived records remain in the database but are excluded from both public lists and detail/edit routes. There is no archive restoration screen; an administrator can clear `is_archived` through Eloquent if needed.
 
@@ -163,7 +163,7 @@ tests/Feature/            Authentication, CRUD, migration and TSA3 regression te
 
 ## Group collaboration and GitHub submission
 
-Create a GitHub repository under your group's account. Review the source, replace profile/group placeholders, then run these commands yourself when ready to publish:
+Create a GitHub repository under your group's account. For another repository, review the source and group details, then run these commands yourself when ready to publish:
 
 ```sh
 git init

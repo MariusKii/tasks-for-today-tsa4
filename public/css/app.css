@@ -1488,3 +1488,11 @@ button {cursor:pointer;}
  .logout {white-space:nowrap;}
  .sidebar-note {display:none;}
 }
+
+.group-members {margin-top:30px;border-top:1px solid var(--line);padding-top:28px;}
+.members-heading p {margin-top:5px;}
+.member-list {margin:20px 0 0;}
+.member-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:center;}
+.member-row dt {font-weight:650;overflow-wrap:anywhere;}
+.member-row dd {margin:0;color:var(--muted);overflow-wrap:anywhere;}
+@media(max-width:760px) {.member-row {grid-template-columns:1fr;gap:6px;}.group-members {margin-top:24px;}}

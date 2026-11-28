@@ -16,7 +16,7 @@ Deployed and verified on November 28, 2026. Render reports the Docker service as
 - Archiving removed the verification task from the public schedule, leaving eight active sample tasks.
 - GitHub Actions passed all 54 feature tests (212 assertions), formatting checks and the production Docker/PostgreSQL smoke test for `0d2c67e`: https://github.com/MariusKii/tasks-for-today-tsa4/actions/runs/46107872303.
 
-The deployment verification account is test-only and has a randomly generated password. Register your own account for demonstrations. Update the inherited public profile placeholders with approved group details before submission.
+The deployment verification account is test-only and has a randomly generated password. Register your own account for demonstrations. The public profile now uses the provided GROUP 2 - DW31 / Technoraws identity, displays N/A for email, and lists all four members with assigned project responsibilities.
 
 Free Render services sleep when idle; the first visit after inactivity may take around a minute. No paid plan or persistent disk was selected. Completion mail uses private logs, so no real inbox delivery is required.
 
