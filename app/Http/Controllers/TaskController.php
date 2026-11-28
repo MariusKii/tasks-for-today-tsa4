@@ -3,11 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\TaskRequest;
-use App\Mail\TaskCompleted;
 use App\Models\Task;
+use App\Services\TaskCompletionNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 use Throwable;
 
@@ -46,7 +45,7 @@ class TaskController extends Controller
         return view('tasks.edit', compact('task'));
     }
 
-    public function update(TaskRequest $request, Task $task): RedirectResponse
+    public function update(TaskRequest $request, Task $task, TaskCompletionNotifier $notifier): RedirectResponse
     {
         // Read the current status under a row lock to avoid duplicate transition emails.
         [$saved, $completed] = DB::transaction(function () use ($request, $task) {
@@ -59,15 +58,22 @@ class TaskController extends Controller
         }, 3);
         if ($completed) {
             try {
-                Mail::to(config('tasks.completion_recipient'))->send(new TaskCompleted($saved));
+                $notifier->send($saved);
             } catch (Throwable $exception) {
                 report($exception);
 
-                return to_route('tasks.show', $saved)->with('warning', 'Task saved, but its completion email could not be sent. Contact the workspace administrator.');
+                return to_route('tasks.show', $saved)->with('warning', 'Task saved, but one or more completion emails could not be sent. Contact the workspace administrator.');
             }
         }
 
-        return to_route('tasks.show', $saved)->with('success', $completed ? 'Task completed. Notification sent to the configured mail transport.' : 'Task updated.');
+        $message = 'Task updated.';
+        if ($completed) {
+            $message = config('mail.default') === 'log'
+                ? 'Task completed. Completion email recorded in the application logs.'
+                : 'Task completed. Completion emails accepted by the mail service.';
+        }
+
+        return to_route('tasks.show', $saved)->with('success', $message);
     }
 
     public function destroy(Task $task): RedirectResponse

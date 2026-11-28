@@ -79,6 +79,8 @@ SQLite is configured by default. For MySQL, create an empty database, set `DB_CO
 
 ## Email configuration and demonstration
 
+Optional real inbox delivery is supported through the Brevo HTTPS API. See [the Brevo setup in DEPLOYMENT.md](DEPLOYMENT.md#optional-real-completion-emails-with-brevo-free) for sender verification, private runtime variables and multiple-recipient configuration. It remains off until those settings are supplied.
+
 Local defaults in `.env.example`:
 
 ```dotenv
@@ -98,7 +100,7 @@ The log transport writes the message to `storage/logs/laravel.log`; it does not 
 
 Creating a task directly as Done does not send mail: the requirement is triggered by a status **change in the update action**. Archiving and reseeding also do not send mail.
 
-The update action reads the latest task under a database row lock, saves it in a transaction, then invokes `Mail::to(...)->send(new TaskCompleted(...))` after commit. Already-done updates do not send again. Mail transport failures preserve the saved task and display a warning while logging the exception. Sending is synchronous and best effort; this assessment app has no durable outbox, automatic retry or exactly-once delivery guarantee across process crashes. For a failed send, investigate the log/configuration; changing the task to Pending and back to Done intentionally generates a fresh completion notice.
+The update action reads the latest task under a database row lock, saves it in a transaction, then invokes TaskCompletionNotifier after commit. That service validates the configured recipient list and sends a separate `Mail::to(...)->send(new TaskCompleted(...))` message to each address. Already-done updates do not send again. Mail transport failures preserve the saved task and display a warning while logging the exception. Sending is synchronous and best effort; this assessment app has no durable outbox, automatic retry or exactly-once delivery guarantee across process crashes. For a failed send, investigate the log/configuration; changing the task to Pending and back to Done intentionally generates a fresh completion notice.
 
 For a safe SMTP sandbox, configure the host/port and test inbox values supplied by the provider:
 
@@ -142,6 +144,7 @@ app/
   Http/Controllers/Auth/  Generated Breeze authentication controllers
   Http/Requests/          LoginRequest, ProfileUpdateRequest, TaskRequest
   Mail/TaskCompleted.php  Completion Mailable
+  Services/               Validated private completion notifications
   Models/                 Task, User, PublicProfile
 config/tasks.php          Configured completion recipient
 database/

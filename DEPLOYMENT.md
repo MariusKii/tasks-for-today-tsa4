@@ -62,3 +62,33 @@ After the host reports a successful deployment:
 GitHub Actions passed application tests (54 tests, 212 assertions) and the production Docker/PostgreSQL smoke test on commit `2dad3ff`. The run is https://github.com/MariusKii/tasks-for-today-tsa4/actions/runs/46107133229.
 
 GitHub Actions includes application tests and a production Docker/PostgreSQL smoke test. The latter builds the same Dockerfile and verifies migrations, public pages and authentication forms. It uses disposable CI-only database credentials and a deliberately public test encryption key, never production secrets.
+
+## Optional real completion emails with Brevo Free
+
+The source supports Brevo's HTTPS email API through Symfony's official transport while retaining Laravel's Mail facade and TaskCompleted Mailable. Delivery remains in log mode until an administrator deliberately configures a verified sender and API key. No real recipient addresses or credentials are stored in the repository.
+
+1. Create or sign in to a Brevo Free account and complete its account verification. Add and verify the sender address under Senders. Follow any provider approval or domain-authentication requirements. Free-provider senders such as Gmail may be rewritten by Brevo for authentication; an owned, authenticated domain gives more control over the visible sender.
+2. Create an API key in your own Brevo account. Keep it private. Enter it directly into Render's Environment settings as `BREVO_API_KEY`, never into chat, GitHub, screenshots or the public profile.
+3. Set the following private runtime environment variables on Render:
+
+```dotenv
+MAIL_MAILER=brevo
+MAIL_FROM_ADDRESS=your-verified-sender@example.com
+MAIL_FROM_NAME="Tasks for Today - GROUP 2 DW31"
+BREVO_API_KEY=your-private-brevo-api-key
+TASK_COMPLETION_RECIPIENTS="member1@example.com,member2@example.com,member3@example.com,member4@example.com"
+```
+
+These are example addresses, not actual recipients. `TASK_COMPLETION_RECIPIENTS` takes precedence over the legacy singular `TASK_COMPLETION_RECIPIENT`. Addresses are trimmed, deduplicated and validated. Each recipient receives a separate message without the other addresses in To/CC/BCC. Do not automatically add all registered users as recipients.
+
+4. The `render.yaml` file deliberately preserves the original safe `MAIL_MAILER=log` default. When switching this live service to Brevo, change that key's Blueprint entry to `sync: false` so subsequent Blueprint syncs preserve the dashboard choice. Do not commit real sender/recipient addresses or keys to the Blueprint.
+5. Save the runtime settings and redeploy. Start with only an inbox you control in the recipient list. Mark a newly created Pending task as Done, check Brevo's transactional logs and confirm the message reaches the inbox or Spam folder. Provider acceptance alone does not prove inbox delivery. Add the other approved addresses after the initial test.
+6. Save that Done task again and confirm no second completion email. The success message explicitly identifies log mode versus a message accepted by an email delivery service. A mail error leaves the task saved and displays a warning.
+
+Brevo currently advertises 300 free email sends per day. Four separate recipients consume four sends per completion, so this allows at most 75 such four-recipient completion events daily if no other messages use the quota. Stay on Free; do not enable paid upgrades. Verification, provider limits and recipient filtering can affect delivery.
+
+Sending remains synchronous and best effort. If a provider failure occurs after earlier recipients were accepted, those earlier emails are not rolled back. Repeating a Pending-to-Done transition intentionally sends to the whole configured list again and can repeat earlier deliveries. There is no durable queue, delivery guarantee or automatic retry in this assessment app.
+
+Ordinary SMTP on ports 25, 465 and 587 is blocked on Render Free. Use the Brevo API transport, not its SMTP transport, for this setup. To return to safe log mode, set `MAIL_MAILER=log` and redeploy; the same completion behavior remains testable without real inbox delivery.
+
+References: [Laravel additional Symfony mail transports](https://laravel.com/docs/13.x/mail#additional-symfony-transports), [Brevo Free limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan), [Render SMTP rules](https://render.com/articles/can-i-send-email-over-smtp-from-render).
