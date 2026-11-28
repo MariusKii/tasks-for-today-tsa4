@@ -30,7 +30,7 @@ The Blueprint generates `APP_KEY` securely. The startup script adds Laravel's re
 
 `SESSION_DRIVER=cookie` avoids temporary server session files; encrypted cookies remain usable across restarts when `APP_KEY` is preserved. HTTPS cookies are enabled on Render. No queue worker is needed. Apache serves only `public/`, with URL rewriting enabled. The `/up` route is the health check.
 
-The default `MAIL_MAILER=log` uses Render's private service logs. It generates email for assessment verification without external SMTP. In **Logs**, search for `Task completed:` after changing Pending to Done; save Done again and confirm no second message. Keep logs private because password reset links can appear there.
+The default `MAIL_MAILER=log` uses Render's private service logs. `LOG_LEVEL=debug` includes the mail transport output while `APP_DEBUG=false` keeps public error pages private. It generates email for assessment verification without external SMTP. In **Logs**, search for `Task completed:` after changing Pending to Done; save Done again and confirm no second message. Keep logs private because password reset links can appear there.
 
 ## Deployment acceptance checks
 

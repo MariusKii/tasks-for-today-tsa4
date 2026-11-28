@@ -31,8 +31,9 @@ services:
         value: sync
       - key: LOG_CHANNEL
         value: stderr
+      # Laravel log mail is emitted at debug level; keep it visible for the assessment.
       - key: LOG_LEVEL
-        value: info
+        value: debug
       - key: MAIL_MAILER
         value: log
       - key: MAIL_FROM_ADDRESS
