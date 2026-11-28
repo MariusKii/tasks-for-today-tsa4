@@ -1,0 +1,46 @@
+# Free hosting and submission links
+
+Repository: https://github.com/MariusKii/tasks-for-today-tsa4
+
+Hosted URL: pending hosting account access and successful deployment. Do not submit the local URL as the hosted URL.
+
+## Selected architecture
+
+Use a Render **Free** Docker web service and a Neon **Free** PostgreSQL database. No paid disk or paid database is declared. Render's free filesystem is temporary, so the deployed app uses PostgreSQL rather than SQLite. Local development continues using SQLite. Free service quotas and idle startup delays apply; check the current provider dashboards before submission. Never choose an upgrade or add a payment method for this setup.
+
+Official references: [Render free services](https://render.com/docs/free), [Neon plans](https://neon.com/pricing), [Render Docker deployment](https://render.com/docs/deploy-php-laravel-docker).
+
+## Account setup required
+
+Sign in to https://dashboard.render.com and https://console.neon.tech with accounts your group controls. Accept any new account terms yourself and remain on Free plans. Do not paste login passwords or database connection strings into chat. After signing in, the agent can continue the dashboard configuration; approve any new GitHub app access yourself if prompted. Scope repository access to this project when possible.
+
+## Database
+
+In Neon, create a Free PostgreSQL project named `tasks-for-today-tsa4`. Select a region near the Render service. Obtain a connection string with `sslmode=require` from **Connect**. Store it directly as Render's secret `DB_URL` environment variable. Do not commit it to Git. This is a new hosted demonstration database, so it does not import the local browser test login or local archived test task.
+
+## Render
+
+Once signed in, open:
+
+https://dashboard.render.com/select-repo?type=blueprint
+
+Select the public `MariusKii/tasks-for-today-tsa4` repository. The included `render.yaml` defines one Free Docker web service. Supply `DB_URL` from Neon when prompted and verify that the estimated price is $0 before creating the service. If the provider requests payment, stop and use another free option.
+
+The Blueprint generates `APP_KEY` securely. The startup script adds Laravel's required `base64:` prefix if needed and uses `RENDER_EXTERNAL_URL` as the actual public `APP_URL`. Do not regenerate `APP_KEY` between deployments. A new deployment migrates the database and seeds demo tasks/profile only when their corresponding tables are empty, preserving later edits and archives.
+
+`SESSION_DRIVER=cookie` avoids temporary server session files; encrypted cookies remain usable across restarts when `APP_KEY` is preserved. HTTPS cookies are enabled on Render. No queue worker is needed. Apache serves only `public/`, with URL rewriting enabled. The `/up` route is the health check.
+
+The default `MAIL_MAILER=log` uses Render's private service logs. It generates email for assessment verification without external SMTP. In **Logs**, search for `Task completed:` after changing Pending to Done; save Done again and confirm no second message. Keep logs private because password reset links can appear there.
+
+## Deployment acceptance checks
+
+After the host reports a successful deployment:
+
+1. Open its real HTTPS `onrender.com` URL in a signed-out browser and verify Welcome, Tasks, Profile and About.
+2. Register a group-controlled test account and verify login/logout.
+3. Create a task, edit it, mark it Done and inspect the log email. Save it as Done again and verify no resend.
+4. Archive the task; verify it disappears from the public list.
+5. Redeploy/restart and confirm tasks and user accounts still exist in Neon.
+6. Copy the repository URL and exact hosted URL into your assessment submission. Update this file and README with the verified hosted URL.
+
+GitHub Actions includes application tests and a production Docker/PostgreSQL smoke test. The latter builds the same Dockerfile and verifies migrations, public pages and authentication forms. It uses disposable CI-only database credentials and a deliberately public test encryption key, never production secrets.

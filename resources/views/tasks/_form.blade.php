@@ -1,0 +1,5 @@
+<div class="field"><label for="title">Task name</label><input id="title" name="title" maxlength="255" value="{{ old('title', $task->title ?? '') }}" required autofocus>@error('title')<span class="field-error">{{ $message }}</span>@enderror</div>
+<div class="form-grid"><div class="field"><label for="task_date">Scheduled date</label><input id="task_date" name="task_date" type="date" value="{{ old('task_date', isset($task) ? $task->task_date->toDateString() : today()->toDateString()) }}" required></div>
+<div class="field"><label for="status">Status</label><select id="status" name="status" required>@foreach(['pending' => 'Pending', 'done' => 'Done'] as $value => $label)<option value="{{ $value }}" @selected(old('status', $task->status ?? 'pending') === $value)>{{ $label }}</option>@endforeach</select></div></div>
+<p class="form-note">Updating a pending task to done sends a completion notification.</p>
+<div class="form-actions"><button class="button" type="submit">{{ $submitLabel }}</button><a class="button secondary" href="{{ route('tasks.index') }}">Cancel</a></div>

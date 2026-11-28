@@ -1,0 +1,56 @@
+name: Laravel checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, pdo_sqlite, sqlite3, xml, curl
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env
+      - run: php artisan key:generate
+      - run: composer validate --strict
+      - run: vendor/bin/pint --test
+      - run: composer test
+  docker-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: tsa4_test
+          POSTGRES_USER: tsa4
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tsa4 -d tsa4_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: docker build -t tsa4:ci .
+      - name: Start production app against PostgreSQL
+        run: |
+          docker run -d --name tsa4 --network host \
+            -e APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+            -e APP_URL=http://127.0.0.1:10000 \
+            -e DB_CONNECTION=pgsql \
+            -e DB_URL=postgresql://tsa4:ci-only-password@127.0.0.1:5432/tsa4_test \
+            -e MAIL_MAILER=log -e SEED_DEMO_DATA=true tsa4:ci
+      - name: Verify public and authentication pages
+        run: |
+          curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:10000/up
+          for path in / /tasks /profile /about /login /register; do
+            curl --fail --silent "http://127.0.0.1:10000$path" > /dev/null
+          done
+          docker exec tsa4 php artisan migrate:status
+      - name: Show container diagnostics
+        if: always()
+        run: docker logs tsa4 || true
