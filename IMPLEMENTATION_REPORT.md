@@ -27,7 +27,7 @@ Verified on November 28, 2026 with PHP 8.5.10, Laravel 13.44.1 and SQLite.
 | Check | Result |
 | --- | --- |
 | `php artisan migrate --seed` | Passed; all three migrations applied and demo data seeded |
-| `composer test` | **57 tests passed, 235 assertions** |
+| `composer test` | **63 tests passed, 250 assertions** |
 | `vendor/bin/pint --test` | Passed |
 | `composer validate --strict` | Passed |
 | `composer check-platform-reqs` | Passed |
@@ -65,3 +65,7 @@ The implementation is functional locally and the public GitHub repository is pub
 The production host and PostgreSQL deployment were verified, and GitHub Actions passed the feature suite and Docker/PostgreSQL smoke check. Real SMTP delivery and MySQL were not exercised. See DEPLOYMENT.md for the live verification record. Default emails are written to a private local log. SMTP delivery needs an approved provider, host/port, credentials, sender and recipient values. The synchronous email integration has no durable outbox or automatic retry across crashes. Mail failure leaves the task saved and shows a warning. Archive restoration is available through administrative database/Eloquent maintenance rather than a user-facing screen.
 
 Open registration and shared editing are intentional assessment behavior. Treat active task details as public. See README for configuration, operational limits, backups and deployment steps.
+
+## Optional inbox delivery update
+
+The code now includes the official Symfony Brevo HTTPS API transport and supports multiple private completion recipients configured through runtime environment variables. Recipients are validated and receive separate messages. Log mode remains the default until Brevo account/sender verification and a private API key are configured. The log-mode success message now explicitly says the email was recorded in application logs; provider mode reports acceptance by the mail service without claiming inbox delivery. API transport setup, multiple-recipient privacy, duplicate suppression, configuration failures and legacy mail fallback resolution are tested. Actual Brevo inbox delivery is pending account setup and an end-to-end delivery test.
